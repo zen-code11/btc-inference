@@ -292,10 +292,10 @@ btc-inference/
 │   ├── __init__.py
 │   ├── export.py              # PyTorch -> ONNX FP32 -> ONNX INT8 export & parity validation
 │   └── engine.py              # Lightweight NumPy + ONNX Runtime wrapper (no PyTorch dependency)
-├── 01_data.py                 # Stage 1 runner -> dataset.csv
-├── 02_train.py                # Stage 2 runner -> artifacts/scaler.json, mlp.pt, metrics.json
-├── 03_quantize.py             # Stage 3 runner -> artifacts/mlp_fp32.onnx, mlp_int8.onnx, parity.json
-├── 04_benchmark.py            # Stage 4 runner -> artifacts/benchmark.json
+├── data.py                    # Stage 1 runner -> dataset.csv
+├── train.py                   # Stage 2 runner -> artifacts/scaler.json, mlp.pt, metrics.json
+├── quantize.py                # Stage 3 runner -> artifacts/mlp_fp32.onnx, mlp_int8.onnx, parity.json
+├── benchmark.py               # Stage 4 runner -> artifacts/benchmark.json
 ├── app.py                     # FastAPI service (/health, /predict)
 ├── pyproject.toml             # Project metadata & dependencies
 └── README.md
