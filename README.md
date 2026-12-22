@@ -88,7 +88,7 @@ Run the 4 pipeline stages in order. Each stage reads the artifacts produced by t
 
 ### Stage 1: Download Data & Engineer Features
 ```bash
-python 01_data.py
+python data.py
 ```
 - Downloads 1 day of public `BTCUSDT` spot `aggTrades` directly into memory from `data.binance.vision` (no temporary `.zip` files on disk).
 - If the network is unavailable or the archive is not yet published, automatically falls back to an AR(1) order-flow synthetic trade generator so the pipeline always completes end-to-end.
@@ -96,7 +96,7 @@ python 01_data.py
 
 ### Stage 2: Train & Compare Models
 ```bash
-python 02_train.py
+python train.py
 ```
 - Performs a strict chronological **70% Train / 15% Validation / 15% Test** split and fits `StandardScaler` exclusively on the training split.
 - Trains a **LightGBM** baseline and a **3-layer PyTorch MLP** (`6 → 64 → 32 → 1`) with early stopping, then prints a Validation/Test comparison table.
@@ -104,7 +104,7 @@ python 02_train.py
 
 ### Stage 3: Export to ONNX & Quantize to INT8
 ```bash
-python 03_quantize.py
+python quantize.py
 ```
 - Exports the trained PyTorch MLP to `ONNX FP32` (with dynamic batch size and constant folding) and applies post-training dynamic quantization (`QInt8`) to produce `ONNX INT8`.
 - Evaluates all 3 runtimes on the held-out Test split and asserts `ONNX FP32` matches PyTorch within `< 1e-5` max probability error.
@@ -112,7 +112,7 @@ python 03_quantize.py
 
 ### Stage 4: Benchmark Single-Sample CPU Latency
 ```bash
-python 04_benchmark.py
+python benchmark.py
 ```
 - Pins PyTorch and ONNX Runtime to `1` CPU thread for a fair apples-to-apples comparison, executes `100` warmup runs, and times `1,000` single-sample (`batch_size = 1`) predictions using `time.perf_counter()`.
 - Reports Mean, P50, P95, P99 latency in microseconds (`µs`) and speedup vs. PyTorch.
